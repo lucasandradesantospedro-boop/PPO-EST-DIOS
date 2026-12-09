@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="PPO Estúdios — histórias extraordinárias em um universo cinematográfico.">
+  <title>PPO Estúdios</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="premiere-gate.css">
+</head>
+<body>
+  <div id="splash" class="splash" aria-label="Carregando PPO Estúdios">
+    <div class="splash-brand"><span>PPO</span><small>ESTÚDIOS</small></div>
+    <div class="loader"><i></i></div>
+  </div>
+
+  <div class="holiday-layer" aria-hidden="true">
+    <div class="garland"></div>
+    <div class="holiday-lights">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="snow-field"><b>✦</b><b>❄</b><b>✧</b><b>❄</b><b>✦</b><b>❅</b></div>
+  </div>
+
+  <main>
+    <section id="auth-screen" class="screen auth-screen is-hidden">
+      <div class="auth-panel">
+        <div class="brand-lockup"><strong>PPO</strong><span>ESTÚDIOS</span></div>
+        <p class="kicker">UM UNIVERSO DE HISTÓRIAS</p>
+        <h1 id="auth-title">Entre na PPO</h1>
+        <p class="subcopy" id="auth-copy">Acesse seu espaço no universo cinematográfico PPO.</p>
+
+        <form id="login-form" class="form-stack">
+          <label class="field"><span>E-mail</span><input id="login-email" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
+          <label class="field"><span>Senha</span><input id="login-password" type="password" autocomplete="current-password" placeholder="Sua senha" minlength="8" required></label>
+          <button class="button button-primary button-full" type="submit">ENTRAR</button>
+        </form>
+
+        <form id="signup-form" class="form-stack is-hidden">
+          <label class="field"><span>E-mail</span><input id="signup-email" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
+          <label class="field"><span>Senha</span><input id="signup-password" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" minlength="8" required></label>
+          <label class="field"><span>Confirmar senha</span><input id="signup-confirm" type="password" autocomplete="new-password" placeholder="Repita sua senha" minlength="8" required></label>
+          <button class="button button-primary button-full" type="submit">CRIAR CONTA</button>
+        </form>
+
+        <button id="auth-switch" class="text-button" type="button">Ainda não tem conta? Criar conta</button>
+        <button id="forgot-password" class="text-button muted-link" type="button">Esqueci minha senha</button>
+        <p class="legal-note">Ao continuar, você concorda com os termos e a política de privacidade da PPO Estúdios.</p>
+      </div>
+    </section>
+
+    <section id="profiles-screen" class="screen profiles-screen is-hidden">
+      <div class="profiles-panel">
+        <div class="brand-lockup compact"><strong>PPO</strong><span>ESTÚDIOS</span></div>
+        <p class="kicker">SUA EXPERIÊNCIA, DO SEU JEITO</p>
+        <h1>Quem está assistindo?</h1>
+        <p class="subcopy">Escolha um perfil para continuar.</p>
+        <div id="profiles-list" class="profiles-list"></div>
+        <button id="add-profile" class="button button-outline" type="button">＋ ADICIONAR PERFIL</button>
+        <div class="profile-screen-footer"><button id="sign-out" class="text-button" type="button">Sair da conta</button></div>
+      </div>
+    </section>
+
+    <section id="profile-editor-screen" class="screen editor-screen is-hidden">
+      <div class="editor-panel">
+        <div class="brand-lockup compact"><strong>PPO</strong><span>ESTÚDIOS</span></div>
+        <p class="kicker">PERSONALIZE SEU ESPAÇO</p>
+        <h1 id="profile-editor-title">Criar perfil</h1>
+        <form id="profile-form" class="form-stack">
+          <label class="field"><span>Nome do perfil</span><input id="profile-name" maxlength="30" placeholder="Como quer ser chamado?" required></label>
+          <label class="field"><span>Idioma</span>
+            <select id="profile-language" required>
+              <option value="pt-BR">Português</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </label>
+          <label class="field"><span>Data de nascimento</span><input id="profile-birthday" type="date" required></label>
+          <div class="field"><span>Foto de perfil</span><button class="button button-disabled button-full" type="button" disabled>FOTOS DE PERFIL — EM BREVE</button></div>
+          <div class="editor-actions">
+            <button class="button button-primary" type="submit">SALVAR PERFIL</button>
+            <button id="cancel-profile" class="button button-outline" type="button">CANCELAR</button>
+          </div>
+          <button id="delete-profile" class="text-button danger is-hidden" type="button">Excluir este perfil</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="streaming-app" class="is-hidden">
+      <header class="site-header">
+        <nav class="nav-shell">
+          <a class="nav-brand" href="#home" aria-label="PPO Estúdios início"><strong>PPO</strong><small>ESTÚDIOS</small></a>
+          <div class="nav-links">
+            <a href="#home">Início</a><a href="#catalog">Catálogo</a><a href="#series">Séries</a><a href="#movies">Filmes</a>
+          </div>
+          <div class="nav-tools">
+            <button id="search-button" class="icon-button" type="button" aria-label="Pesquisar">⌕</button>
+            <button id="profile-button" class="profile-chip" type="button"><span id="profile-initial">P</span><b id="profile-label">Perfil</b><i>⌄</i></button>
+          </div>
+        </nav>
+      </header>
+
+      <section id="home" class="hero">
+        <div class="hero-art-glow"></div><div class="hero-beam"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">PPO ESTÚDIOS APRESENTA</p>
+          <h1>UM UNIVERSO.<br><em>MILHÕES DE HISTÓRIAS.</em></h1>
+          <p class="hero-description">Conheça novos mundos, acompanhe grandes heróis e descubra as histórias que formam o universo cinematográfico da PPO Estúdios.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#catalog">EXPLORAR CATÁLOGO</a><a class="button button-glass" href="#about">SOBRE A PPO</a></div>
+        </div>
+        <div class="hero-signature">ORIGINALS <span>•</span> PPO ESTÚDIOS</div>
+      </section>
+
+      <section class="universe-strip" aria-label="Destaques da PPO">
+        <div class="universe-strip-head"><p class="kicker">EXPLORE O MULTIVERSO</p><h2>Um universo conectado. Infinitas possibilidades.</h2><p>Produções originais, equipes lendárias e mundos que se cruzam.</p></div>
+        <div class="universe-highlights">
+          <a href="#catalog" class="universe-highlight"><span>01 / HERÓIS</span><strong>Conheça as equipes</strong><small>Descubra quem protege cada universo.</small></a>
+          <a href="#series" class="universe-highlight"><span>02 / SÉRIES</span><strong>Histórias em capítulos</strong><small>Acompanhe cada jornada episódio por episódio.</small></a>
+          <a href="#movies" class="universe-highlight"><span>03 / FILMES</span><strong>Grandes estreias</strong><small>Veja as produções cinematográficas da PPO.</small></a>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div id="search-panel" class="search-panel is-hidden"><span>⌕</span><input id="catalog-search" type="search" placeholder="Buscar filmes e séries..." aria-label="Buscar filmes e séries"><button id="clear-search" type="button" aria-label="Limpar busca">×</button></div>
+        <div class="section-heading"><div><p class="kicker">CONHEÇA NOSSAS PRODUÇÕES</p><h2>Universo Cinematográfico PPO</h2><p class="section-subtitle">Histórias originais. Mundos extraordinários.</p></div><span class="catalog-count">10 PRODUÇÕES</span></div>
+        <div id="all-titles" class="poster-grid"></div>
+        <section id="series" class="catalog-row"><div class="section-heading compact-heading"><div><p class="kicker">EM EPISÓDIOS</p><h2>Séries</h2></div></div><div id="series-titles" class="poster-grid"></div></section>
+        <section id="movies" class="catalog-row"><div class="section-heading compact-heading"><div><p class="kicker">NA TELA</p><h2>Filmes</h2></div></div><div id="movie-titles" class="poster-grid"></div></section>
+      </section>
+
+      <section id="about" class="about-section"><div class="about-inner"><p class="kicker">PPO ESTÚDIOS</p><h2>Histórias que constroem universos.</h2><p>Um universo criativo de filmes, séries e personagens originais.</p></div></section>
+      <footer class="site-footer"><span>© <span id="year"></span> PPO ESTÚDIOS. TODOS OS DIREITOS RESERVADOS.</span><span>UM UNIVERSO DE HISTÓRIAS EXTRAORDINÁRIAS.</span></footer>
+    </section>
+  </main>
+
+  <dialog id="title-dialog" class="title-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form>
+    <p class="kicker">PPO ESTÚDIOS ORIGINAL</p><h2 id="dialog-title"></h2><p id="dialog-description"></p><span id="dialog-type" class="dialog-type"></span>
+    <p class="dialog-coming">DETALHES E REPRODUÇÃO EM BREVE</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="premiere-gate.js"></script>
+  <script type="module" src="app.js"></script>
+<audio id="bg-music" preload="auto">
+  <source src="assets/music/natal-ppo.mp3" type="audio/mpeg">
+</audio></body>
+</html>
